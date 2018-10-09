@@ -27,7 +27,7 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 * 可用号段在第一次获取id时加载，之后当 当前号段已使用达到一定量时，会异步加载下一可用号段，保证内存中始终有可用的号段。
 
 ## tinyid系统架构图
-![tinyid](/uploads/0787af10bef2b7255f1032888455c9bd/tinyid.png)
+![tinyid 系统架构图](https://github.com/didi/tinyid/blob/master/doc/tinyid.png)
 下面是一些关于这个架构图的说明:
 
 * nextId和getNextSegmentId是tinyid-server对外提供的两个http接口
@@ -40,5 +40,5 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 
 ## 其他说明
 关于id生成，大概分为snowflake方案和数据库方案，下面是一些参考资料
-* 美团leaf: https://tech.meituan.com/MT_Leaf.html 该篇文章详细的介绍了两种方案
-* 百度uid-generator: https://github.com/baidu/uid-generator 这是基于snowflake方案实现的id生成组件
+* [美团leaf](https://tech.meituan.com/MT_Leaf.html): 该篇文章详细的介绍了两种方案
+* [百度uid-generator](https://github.com/baidu/uid-generator): 这是基于snowflake方案实现的id生成组件
