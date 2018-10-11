@@ -43,6 +43,6 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 ## 其他说明
 * 关于tinyid，并不是滴滴官方产品，只是滴滴拥有的代码。
 * 关于id生成，在谷歌/百度上搜索关键字"id生成"可以看到很多方案，大概分为db发号、twitter snowflake、redis、mogodb的ObjectId等等，以下是一些参考资料:
-    * [美团leaf](https://tech.meituan.com/MT_Leaf.html): 该篇文章详细的介绍了db发号和snowflake方案，tinyid也借鉴了leaf的部分思想
+    * [美团leaf](https://tech.meituan.com/MT_Leaf.html): 该篇文章详细的介绍了db发号和snowflake方案，tinyid借鉴了leaf的部分思想
     * [twitter snowflake](https://github.com/twitter-archive/snowflake)
     * [百度uid-generator](https://github.com/baidu/uid-generator): 这是基于snowflake方案实现的开源组件
