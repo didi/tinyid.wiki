@@ -8,8 +8,9 @@ Tinyid是用Java开发的一款id生成器，基于数据库发号算法实现�
 1. 提供http和java client方式接入
 1. 支持批量获取id
 1. 支持生成1,3,5,7,9...序列的id
+1. 支持多个db的配置，无单点
 
-tinyid适用于大部分内部系统,不太适用于做类似订单id的业务(因为生成的id大部分是连续的，容易被扫库、或者测算出订单量)
+tinyid适用于大部分内部系统使用,对于类似订单id的业务需谨慎使用(因为生成的id大部分是连续的，容易被扫库、或者测算出订单量)
 
 ## 依赖
 JDK1.7+,maven,mysql, java client目前仅依赖jdk
@@ -23,8 +24,8 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 * 推荐db配置两个或更多，做到无单点
 
 ## tinyid的原理
-* tinyid是基于数据库发号算法实现的，简单来说是数据库中保存了可用的id号段，tinyid会将可用号段加载到内存中，之后生成id会直接内存中产生。
-* 可用号段在第一次获取id时加载，之后当 当前号段已使用达到一定量时，会异步加载下一可用号段，保证内存中始终有可用的号段。
+* tinyid是基于数据库发号算法实现的，简单来说是数据库中保存了可用的id号段，tinyid会将可用号段加载到内存中，之后生成id会直接内存中产生(如可用号段1~1000被加载到内存，则获取id时，会从1开始递增获取)。
+* 可用号段在第一次获取id时加载，如前号段已使用达到一定量时，会异步加载下一可用号段，保证内存中始终有可用的号段(如当前号段是1~1000，当使用到200时，则会加载下一可用号段到内存，可能是1001~2000)。
 
 ## tinyid系统架构图
 ![tinyid 系统架构图](https://github.com/didi/tinyid/blob/master/doc/tinyid.png)
@@ -36,11 +37,11 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 * IdGenerator是id生成的接口
 * IdGeneratorFactory是生产具体IdGenerator的工厂，每个biz_type生成一个IdGenerator实例。通过工厂，我们可以随时在db中新增biz_type，而不用重启服务
 * IdGeneratorFactory实际上有两个子类IdGeneratorFactoryServer和IdGeneratorFactoryClient，区别在于，getNextSegmentId的不同，一个是DbGet,一个是HttpGet
-* CachedIdGenerator则是具体的id生成器对象，持有currentSegmentId和nextSegmentId对象，负责nextId的核心流程
+* CachedIdGenerator则是具体的id生成器对象，持有currentSegmentId和nextSegmentId对象，负责nextId的核心流程。nextId最终通过AtomicLong.andAndGet(delta)方法产生。
 
 ## 其他说明
 * 关于tinyid，并不是官方滴滴产品（实验或其他），它恰好是Didi所拥有的代码。
 * 关于id生成，在谷歌/百度上搜索关键字"id生成"可以看到很多方案，大概分为db发号、twitter snowflake、redis、mogodb的ObjectId等等，以下是一些参考资料:
-    * [美团leaf](https://tech.meituan.com/MT_Leaf.html): 该篇文章详细的介绍了db发号和snowflake方案，tinyid也参考了leaf的部分思想，不过增加了多db的支持、java client的支持。如果你考虑db发号算法，可以试试使用tinyid
+    * [美团leaf](https://tech.meituan.com/MT_Leaf.html): 该篇文章详细的介绍了db发号和snowflake方案，tinyid也参考了leaf的部分思想
     * [twitter snowflake](https://github.com/twitter-archive/snowflake)
     * [百度uid-generator](https://github.com/baidu/uid-generator): 这是基于snowflake方案实现的开源组件
