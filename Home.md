@@ -20,8 +20,14 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 
 ## 推荐使用方式
 * tinyid-server推荐部署到多个机房的多台机器
-* 推荐使用tinyid-client来获取id，性能和可用性更高
-* 推荐db配置两个或更多，做到无单点
+  * 多机房部署可用性更高，http方式访问需使用方考虑延迟问题
+* 推荐使用tinyid-client来获取id，好处如下:
+  * id为本地生成(调用AtomicLong.addAndGet方法)，性能大大增加
+  * client对server访问变的低频，减轻了server的压力
+  * 因为低频，即便client使用方和server不在一个机房，也无须担心延迟
+  * 即便所有server挂掉，依然可以继续使用一段时间
+* 推荐db配置两个或更多:
+  * db配置多个时，只要有1个db存活，则服务可用
 
 ## tinyid的原理
 * tinyid是基于数据库发号算法实现的，简单来说是数据库中保存了可用的id号段，tinyid会将可用号段加载到内存中，之后生成id会直接内存中产生。
