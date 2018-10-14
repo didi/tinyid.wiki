@@ -25,7 +25,7 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
   * id为本地生成(调用AtomicLong.addAndGet方法)，性能大大增加
   * client对server访问变的低频，减轻了server的压力
   * 因为低频，即便client使用方和server不在一个机房，也无须担心延迟
-  * 即便所有server挂掉，依然可以继续使用一段时间
+  * 即便所有server挂掉，因为client预加载了号段，依然可以继续使用一段时间
 * 推荐db配置两个或更多:
   * db配置多个时，只要有1个db存活，则服务可用 [多db配置](https://github.com/didi/tinyid/wiki/Tinyid-server#%E5%A4%9Adb%E9%85%8D%E7%BD%AE)
 
