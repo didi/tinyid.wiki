@@ -27,7 +27,7 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
   * 因为低频，即便client使用方和server不在一个机房，也无须担心延迟
   * 即便所有server挂掉，依然可以继续使用一段时间
 * 推荐db配置两个或更多:
-  * db配置多个时，只要有1个db存活，则服务可用
+  * db配置多个时，只要有1个db存活，则服务可用 [多db配置](https://github.com/didi/tinyid/wiki/Tinyid-server)
 
 ## tinyid的原理
 * tinyid是基于数据库发号算法实现的，简单来说是数据库中保存了可用的id号段，tinyid会将可用号段加载到内存中，之后生成id会直接内存中产生。
