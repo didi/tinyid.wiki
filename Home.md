@@ -27,12 +27,12 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
   * 因为低频，即便client使用方和server不在一个机房，也无须担心延迟
   * 即便所有server挂掉，因为client预加载了号段，依然可以继续使用一段时间
 * 推荐db配置两个或更多:
-  * db配置多个时，只要有1个db存活，则服务可用 [多db配置](https://github.com/didi/tinyid/wiki/Tinyid-server-config#%E5%A4%9Adb%E9%85%8D%E7%BD%AE)
+  * db配置多个时，只要有1个db存活，则服务可用 [多db配置](https://github.com/didi/tinyid/wiki/Tinyid-server-config#%E5%A4%9Adb%E9%85%8D%E7%BD%AE)，如配置了两个db，则每次新增业务需在两个db中都写入相关数据
 
 ## tinyid的原理
 * tinyid是基于数据库发号算法实现的，简单来说是数据库中保存了可用的id号段，tinyid会将可用号段加载到内存中，之后生成id会直接内存中产生。
 * 可用号段在第一次获取id时加载，如当前号段使用达到一定量时，会异步加载下一可用号段，保证内存中始终有可用号段。
-* (如可用号段1\~1000被加载到内存，则获取id时，会从1开始递增获取，当使用到200时，会加载下一可用号段到内存，如号段1001\~2000,此时内存中可用号段为200\~1000,1001\~2000)
+* (如可用号段1\~1000被加载到内存，则获取id时，会从1开始递增获取，当使用到一定百分比时，如20%(默认)，即200时，会加载下一可用号段到内存，假设新加载的号段是1001\~2000,则此时内存中可用号段为200\~1000,1001\~2000)
 
 ## tinyid系统架构图
 ![tinyid 系统架构图](https://github.com/didi/tinyid/blob/master/doc/tinyid.png)
