@@ -1,5 +1,5 @@
 ## 简介
-Tinyid是用Java开发的一款id生成器，基于数据库发号算法实现，提供http接口和java client接入方式，适用于大部分内部系统使用，具有设计简单，接入方便、稳定性高的特点。
+Tinyid是用Java开发的一款分布式id生成系统，基于数据库号段算法实现，关于这个算法可以参考[美团leaf](https://tech.meituan.com/MT_Leaf.html)。Tinyid扩展了这个算法，支持了多db(master)，同时提供了java-client(sdk)使id生成本地化，获得了更好的性能与可用性。
 
 ## Tinyid的特性
 1. 全局唯一的long型id
