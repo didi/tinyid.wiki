@@ -1,5 +1,12 @@
 ## 简介
-Tinyid是用Java开发的一款分布式id生成系统，基于数据库号段算法实现，关于这个算法可以参考[美团leaf](https://tech.meituan.com/MT_Leaf.html)。Tinyid扩展了这个算法，支持了多db(master)，同时提供了java-client(sdk)使id生成本地化，获得了更好的性能与可用性。
+Tinyid是用Java开发的一款分布式id生成系统，基于数据库号段算法实现，关于这个算法可以参考[美团leaf](https://tech.meituan.com/MT_Leaf.html)。Tinyid扩展了leaf-segment算法，支持了多db(master)，同时提供了java-client(sdk)使id生成本地化，获得了更好的性能与可用性。Tinyid在滴滴客服部门使用，均通过tinyid-client方式接入，每天生成亿级别的id。
+## 性能与可用性
+### 性能
+1. http方式访问，性能取决于http server的能力，网络传输速度
+1. java-client方式，id为本地生成，号段长度(step)越长，qps越大，如果将号段设置足够大，则qps可达1000w+
+### 可用性
+1. 依赖db，当db不可用时，因为server有缓存，所以还可以使用一段时间，如果配置了多个db，则只要有1个db存活，则服务可用
+1. 使用tiny-client，只要server有一台存活，则理论上可用，server全挂，因为client有缓存，也可以继续使用一段时间
 
 ## Tinyid的特性
 1. 全局唯一的long型id
@@ -48,7 +55,8 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 
 ## 其他说明
 * 关于tinyid，并不是滴滴官方产品，只是滴滴拥有的代码。
-* 关于id生成，在谷歌/百度上搜索关键字"id生成"可以看到很多方案，大概分为db发号、twitter snowflake、redis、mogodb的ObjectId等等，以下是一些参考资料:
-    * [美团leaf](https://tech.meituan.com/MT_Leaf.html): 该篇文章详细的介绍了db发号和snowflake方案，tinyid借鉴了leaf的部分思想
+* 其他id生成项目推荐
     * [twitter snowflake](https://github.com/twitter-archive/snowflake)
-    * [百度uid-generator](https://github.com/baidu/uid-generator): 这是基于snowflake方案实现的开源组件
+    * [百度uid-generator](https://github.com/baidu/uid-generator): 这是基于snowflake方案实现的开源组件，借用未来时间、缓存等手段，qps可达600w+
+    * [美团leaf](https://tech.meituan.com/MT_Leaf.html): 该篇文章详细的介绍了db号段和snowflake方案，近期也进行了[Leaf开源](https://github.com/Meituan-Dianping/Leaf)
+    
