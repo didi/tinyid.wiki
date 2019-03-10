@@ -43,7 +43,7 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 
 ## tinyid系统架构图
 
-<img src="https://github.com/didi/tinyid/blob/master/doc/tinyid.png" alt="Code架构"  width="950" height="550">
+<img src="https://github.com/didi/tinyid/blob/master/doc/tinyid.png" alt="Code架构"  width="850" height="500">
 
 下面是一些关于这个架构图的说明:
 
