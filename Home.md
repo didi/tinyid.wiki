@@ -1,5 +1,5 @@
 ## 简介
-Tinyid是用Java开发的一款分布式id生成系统，基于数据库号段算法实现，关于这个算法可以参考[美团leaf](https://tech.meituan.com/MT_Leaf.html)。Tinyid扩展了leaf-segment算法，支持了多db(master)，同时提供了java-client(sdk)使id生成本地化，获得了更好的性能与可用性。Tinyid在滴滴客服部门使用，均通过tinyid-client方式接入，每天生成亿级别的id。
+Tinyid是用Java开发的一款分布式id生成系统，基于数据库号段算法实现，关于这个算法可以参考[美团leaf](https://tech.meituan.com/MT_Leaf.html)或者[tinyid原理介绍](https://github.com/didi/tinyid/wiki/tinyid%E5%8E%9F%E7%90%86%E4%BB%8B%E7%BB%8D)。Tinyid扩展了leaf-segment算法，支持了多db(master)，同时提供了java-client(sdk)使id生成本地化，获得了更好的性能与可用性。Tinyid在滴滴客服部门使用，均通过tinyid-client方式接入，每天生成亿级别的id。
 ## 性能与可用性
 ### 性能
 1. http方式访问，性能取决于http server的能力，网络传输速度
@@ -42,7 +42,9 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
 * (如可用号段1\~1000被加载到内存，则获取id时，会从1开始递增获取，当使用到一定百分比时，如20%(默认)，即200时，会异步加载下一可用号段到内存，假设新加载的号段是1001\~2000,则此时内存中可用号段为200\~1000,1001\~2000)，当id递增到1000时，当前号段使用完毕，下一号段会替换为当前号段。依次类推。
 
 ## tinyid系统架构图
-![tinyid 系统架构图](https://github.com/didi/tinyid/blob/master/doc/tinyid.png)
+
+<img src="https://github.com/didi/tinyid/blob/master/doc/tinyid.png" alt="Code架构"  width="850" height="550">
+
 下面是一些关于这个架构图的说明:
 
 * nextId和getNextSegmentId是tinyid-server对外提供的两个http接口
