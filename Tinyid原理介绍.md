@@ -67,3 +67,5 @@ id|biz_type|max_id|step|delta|remainder|version|
 
 ## 总结
 &emsp;好了，到此为止，tinyid的整体架构已经介绍完了。如果你感兴趣，可以看一下tinyid的相关代码，所有code都非常简单。Have fun!
+## 其他说明
+关于号段算法实现，tinyid参考了[美团leaf](https://tech.meituan.com/MT_Leaf.html)，并对其做了扩展，增加了多db支持和tinyid-client，从而获得了更好的性能和可用性
