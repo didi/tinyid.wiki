@@ -17,7 +17,8 @@ Tinyid是用Java开发的一款分布式id生成系统，基于数据库号段�
 1. 支持生成1,3,5,7,9...序列的id
 1. 支持多个db的配置，无单点
 
-tinyid适用于大部分内部系统使用,对于类似订单id的业务需谨慎使用(因为生成的id大部分是连续的，容易被扫库、或者测算出订单量)
+适用场景:只关心id是数字，趋势递增的系统，可以容忍id不连续，有浪费的场景
+不适用场景:类似订单id的业务(因为生成的id大部分是连续的，容易被扫库、或者测算出订单量)
 
 ## 依赖
 JDK1.7+,maven,mysql, java client目前仅依赖jdk
@@ -33,6 +34,7 @@ JDK1.7+,maven,mysql, java client目前仅依赖jdk
   * client对server访问变的低频，减轻了server的压力
   * 因为低频，即便client使用方和server不在一个机房，也无须担心延迟
   * 即便所有server挂掉，因为client预加载了号段，依然可以继续使用一段时间
+  注:使用tinyid-client方式，如果client机器较多频繁重启，可能会浪费较多的id，这时可以考虑使用http方式
 * 推荐db配置两个或更多:
   * db配置多个时，只要有1个db存活，则服务可用 [多db配置](https://github.com/didi/tinyid/wiki/Tinyid-server-config#%E5%A4%9Adb%E9%85%8D%E7%BD%AE)，如配置了两个db，则每次新增业务需在两个db中都写入相关数据
 
